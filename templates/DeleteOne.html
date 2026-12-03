@@ -1,0 +1,87 @@
+
+{% extends "base.html" %}
+
+{% block title %}Удалить фильм{% endblock %}
+
+{% block content %}
+
+    <h2 class="mb-4">Удалить фильм</h2>
+
+    <form method="get"
+          action="{{ url_for('delete_movie') }}"
+          class="col-12 col-md-6 col-lg-4 mb-4">
+
+        <div class="mb-3">
+            <label for="search_title" class="form-label">
+                Название фильма
+            </label>
+
+            <input
+                type="text"
+                id="search_title"
+                name="title"
+                class="form-control"
+                placeholder="Введите название фильма"
+                required
+            >
+        </div>
+
+        <button type="submit" class="btn btn-danger btn-sm">
+            Найти
+        </button>
+
+    </form>
+
+    {% for movie in movies %}
+
+        <hr>
+
+        <form method="post"
+              action="{{ url_for('movie_delete') }}"
+              class="col-12 col-md-6 col-lg-4 mb-4">
+
+            <input
+                type="hidden"
+                name="title"
+                value="{{ movie.title }}"
+            >
+
+            <div class="card mb-3">
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        #{{ movie.id }} {{ movie.title }}
+                    </h5>
+
+                    <p class="card-text">
+                        <strong>Год выпуска:</strong>
+                        {{ movie.year }}
+                    </p>
+
+                    <p class="card-text">
+                        <strong>Описание:</strong>
+                        {{ movie.description }}
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="alert alert-warning" role="alert">
+                Вы действительно хотите удалить этот фильм?
+                Это действие нельзя отменить.
+            </div>
+
+            <button type="submit" class="btn btn-danger btn-sm">
+                Удалить
+            </button>
+
+            <a href="{{ url_for('movies') }}"
+               class="btn btn-secondary btn-sm">
+                Отмена
+            </a>
+
+        </form>
+
+    {% endfor %}
+
+{% endblock %}

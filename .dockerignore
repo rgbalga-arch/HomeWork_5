@@ -1,0 +1,51 @@
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python-generated files
+**/__pycache__/
+**/*.py[cod]
+**/*.egg-info/
+build/
+dist/
+wheels/
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.idea/
+.vscode/
+
+# Pytest
+.pytest_cache/
+tests/
+
+# Coverage
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Ruff
+.ruff_cache/
+
+# Environment variables
+.env
+.env.*
+
+# Development dependencies
+requirements-dev.txt
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Log and temporary files
+**/*.log
+**/*.tmp
+**/*.bak

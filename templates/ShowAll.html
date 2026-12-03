@@ -1,0 +1,70 @@
+
+{% extends "base.html" %}
+
+{% block title %}Мои фильмы{% endblock %}
+
+{% block content %}
+
+    <h2 class="mb-4">Список фильмов</h2>
+
+    <p>
+        Количество фильмов: <strong>{{ movies | length }}</strong>
+    </p>
+
+    {% if movies %}
+
+        <div class="row g-3">
+
+            {% for movie in movies %}
+
+                <div class="col-12 col-md-6 col-lg-4">
+
+                    <div class="card h-100">
+                        <div class="card-body">
+
+                            <h5 class="card-title">
+                                #{{ movie.id }} {{ movie.title }}
+                            </h5>
+
+                            <p class="card-text">
+                                <strong>Год выпуска:</strong>
+                                {{ movie.year }}
+                            </p>
+
+                            <p class="card-text">
+                                <strong>Описание:</strong>
+                                {{ movie.description }}
+                            </p>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="alert alert-info" role="alert">
+            В вашей фильмотеке пока нет фильмов.
+        </div>
+
+    {% endif %}
+
+    <div class="mt-4">
+
+        <a href="{{ url_for('add_movie') }}"
+           class="btn btn-danger btn-sm">
+            Добавить фильм
+        </a>
+
+        <a href="{{ url_for('movies') }}"
+           class="btn btn-secondary btn-sm">
+            На главную
+        </a>
+
+    </div>
+
+{% endblock %}

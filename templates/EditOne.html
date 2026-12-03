@@ -1,0 +1,109 @@
+
+{% extends "base.html" %}
+
+{% block title %}Изменить данные{% endblock %}
+
+{% block content %}
+
+    <h2 class="mb-4">Обновить фильм</h2>
+
+    <form method="get"
+          action="{{ url_for('edit_movie') }}"
+          class="col-12 col-md-6 col-lg-4 mb-4">
+
+        <div class="mb-3">
+            <label for="search_title" class="form-label">
+                Название фильма
+            </label>
+
+            <input
+                type="text"
+                id="search_title"
+                name="title"
+                class="form-control"
+                placeholder="Введите название фильма"
+                required
+            >
+        </div>
+
+        <button type="submit" class="btn btn-danger btn-sm">
+            Найти
+        </button>
+
+    </form>
+
+    {% for movie in movies %}
+
+        <hr>
+
+        <h3 class="mb-3">Редактирование фильма</h3>
+
+        <form method="post"
+              action="{{ url_for('movie_update') }}"
+              class="col-12 col-md-6 col-lg-4 mb-4">
+
+            <input
+                type="hidden"
+                name="old_title"
+                value="{{ movie.title }}"
+            >
+
+            <div class="mb-3">
+                <label for="title_{{ movie.id }}" class="form-label">
+                    Название фильма
+                </label>
+
+                <input
+                    type="text"
+                    id="title_{{ movie.id }}"
+                    name="title"
+                    class="form-control"
+                    value="{{ movie.title }}"
+                    required
+                >
+            </div>
+
+            <div class="mb-3">
+                <label for="year_{{ movie.id }}" class="form-label">
+                    Год выпуска
+                </label>
+
+                <input
+                    type="number"
+                    id="year_{{ movie.id }}"
+                    name="year"
+                    class="form-control"
+                    value="{{ movie.year }}"
+                    required
+                >
+            </div>
+
+            <div class="mb-3">
+                <label for="description_{{ movie.id }}"
+                       class="form-label">
+                    Описание фильма
+                </label>
+
+                <textarea
+                    id="description_{{ movie.id }}"
+                    name="description"
+                    class="form-control"
+                    rows="5"
+                    required
+                >{{ movie.description }}</textarea>
+            </div>
+
+            <button type="submit" class="btn btn-danger btn-sm">
+                Сохранить
+            </button>
+
+            <a href="{{ url_for('movies') }}"
+               class="btn btn-secondary btn-sm">
+                Отмена
+            </a>
+
+        </form>
+
+    {% endfor %}
+
+{% endblock %}
